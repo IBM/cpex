@@ -244,6 +244,41 @@ def normalize_content_type(content_type: str) -> str:
     return content_type.split(";", maxsplit=1)[0].strip().lower()
 
 
+def _resolve_user_identifier(context: GlobalContext) -> Optional[str]:
+    """Extract a matchable user identifier string from a GlobalContext.
+
+    Handles both legacy ``str`` and ``dict`` forms of ``context.user``, and falls
+    back to the structured ``context.user_context`` when needed.
+
+    Args:
+        context: The global context containing user identity information.
+
+    Returns:
+        A non-empty user identifier string, or None if unavailable.
+
+    Examples:
+        >>> from cpex.framework import GlobalContext
+        >>> _resolve_user_identifier(GlobalContext(request_id="r1", user="alice"))
+        'alice'
+        >>> _resolve_user_identifier(GlobalContext(request_id="r2", user={"email": "alice@example.com"}))
+        'alice@example.com'
+        >>> _resolve_user_identifier(GlobalContext(request_id="r3")) is None
+        True
+    """
+    candidates: list[Any] = []
+    user = context.user
+    if isinstance(user, str):
+        candidates.append(user)
+    elif isinstance(user, dict):
+        candidates.extend(user.get(key) for key in ("email", "user_id", "username", "sub"))
+
+    user_context = context.user_context
+    if user_context is not None:
+        candidates.extend((user_context.email, user_context.user_id))
+
+    return next((val for val in candidates if isinstance(val, str) and val), None)
+
+
 def matches(condition: PluginCondition, context: GlobalContext) -> bool:
     """Check if GlobalContext conditions match (AND logic).
 
@@ -309,14 +344,15 @@ def matches(condition: PluginCondition, context: GlobalContext) -> bool:
 
     # Check user patterns (simple contains check, could be regex)
     if condition.user_patterns:
-        if not context.user:
-            logger.debug("User pattern mismatch: user is None but patterns required: %s", condition.user_patterns)
+        user_id = _resolve_user_identifier(context)
+        if not user_id:
+            logger.debug("User pattern mismatch: user is None/empty but patterns required: %s", condition.user_patterns)
             return False
 
-        if not any(pattern in context.user for pattern in condition.user_patterns):
-            logger.debug("User pattern mismatch: %s does not match any of %s", context.user, condition.user_patterns)
+        if not any(pattern in user_id for pattern in condition.user_patterns):
+            logger.debug("User pattern mismatch: %s does not match any of %s", user_id, condition.user_patterns)
             return False
-        logger.debug("User pattern matched: %s", context.user)
+        logger.debug("User pattern matched: %s", user_id)
 
     logger.debug("All GlobalContext conditions matched")
     return True

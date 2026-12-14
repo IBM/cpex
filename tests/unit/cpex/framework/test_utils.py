@@ -550,3 +550,68 @@ def test_matches_edge_cases():
     # Test complex condition with one mismatch
     context_wrong_tenant = GlobalContext(request_id="req1", server_id="srv1", tenant_id="tenant2", user="admin_user")
     assert matches(complex_condition, context_wrong_tenant) is False
+
+
+def test_matches_user_patterns_with_dict_and_user_context():
+    """Test user_patterns matching when context.user is a dict or user_context is populated."""
+    from cpex.framework.models import UserContext
+
+    condition = PluginCondition(user_patterns=["alice@example.com"])
+
+    # Dict user (as populated by ContextForge auth middleware)
+    ctx_dict_match = GlobalContext(
+        request_id="req1",
+        user={"email": "alice@example.com", "is_admin": False, "full_name": "Alice"},
+    )
+    assert matches(condition, ctx_dict_match) is True
+
+    # Non-matching dict user
+    ctx_dict_no_match = GlobalContext(
+        request_id="req2",
+        user={"email": "bob@example.com", "is_admin": False, "full_name": "Bob"},
+    )
+    assert matches(condition, ctx_dict_no_match) is False
+
+    # Dict keys (like "email" or "is_admin") must NOT falsely match user_patterns
+    assert matches(PluginCondition(user_patterns=["email"]), ctx_dict_no_match) is False
+    assert matches(PluginCondition(user_patterns=["is_admin"]), ctx_dict_no_match) is False
+
+    # Substring/domain pattern matching on dict user
+    assert matches(PluginCondition(user_patterns=["@example.com"]), ctx_dict_match) is True
+
+    # Alternate dict keys: user_id, username, sub
+    ctx_username = GlobalContext(request_id="r3", user={"username": "admin_ops"})
+    assert matches(PluginCondition(user_patterns=["admin"]), ctx_username) is True
+    ctx_sub = GlobalContext(request_id="r4", user={"sub": "svc-42"})
+    assert matches(PluginCondition(user_patterns=["svc-42"]), ctx_sub) is True
+    ctx_user_id = GlobalContext(request_id="r5", user={"user_id": "u-99"})
+    assert matches(PluginCondition(user_patterns=["u-99"]), ctx_user_id) is True
+
+    # Empty or non-string dict user fails closed
+    assert matches(condition, GlobalContext(request_id="r6", user={})) is False
+    assert matches(condition, GlobalContext(request_id="r7", user={"email": None, "is_admin": True})) is False
+
+    # Fallback to structured UserContext when context.user is None or lacks identifier keys
+    ctx_uc_email = GlobalContext(
+        request_id="r8",
+        user_context=UserContext(user_id="uuid-123", email="alice@example.com"),
+    )
+    assert matches(condition, ctx_uc_email) is True
+
+    ctx_uc_id_only = GlobalContext(
+        request_id="r9",
+        user_context=UserContext(user_id="alice@example.com"),
+    )
+    assert matches(condition, ctx_uc_id_only) is True
+
+    ctx_dict_fallback_uc = GlobalContext(
+        request_id="r10",
+        user={"is_admin": False},
+        user_context=UserContext(user_id="uuid-123", email="alice@example.com"),
+    )
+    assert matches(condition, ctx_dict_fallback_uc) is True
+
+    # End-to-end payload_matches with dict user
+    payload = ToolPreInvokePayload(name="search", args={})
+    assert payload_matches(payload, "tool_pre_invoke", [condition], ctx_dict_match) is True
+    assert payload_matches(payload, "tool_pre_invoke", [condition], ctx_dict_no_match) is False
