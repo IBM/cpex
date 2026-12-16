@@ -427,7 +427,7 @@ def test_orjson_response_render():
 
     response = ORJSONResponse(content={"status": "ok", "count": 42})
     assert response.body is not None
-    import orjson
+    import meteorjson as orjson
 
     parsed = orjson.loads(response.body)
     assert parsed == {"status": "ok", "count": 42}
@@ -511,7 +511,7 @@ def test_orjson_response_render_non_str_keys():
     from cpex.framework.utils import ORJSONResponse
 
     response = ORJSONResponse(content={1: "one", 2: "two"})
-    import orjson
+    import meteorjson as orjson
 
     parsed = orjson.loads(response.body)
     assert parsed == {"1": "one", "2": "two"}

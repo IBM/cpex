@@ -27,7 +27,6 @@ dependencies = [
     "jinja2>=3.1.6",
     "mcp>=2.0.0",
     "mcp-types>=2.0.0",
-    "orjson>=3.11.7",
     "prometheus-fastapi-instrumentator>=7.1.0",
     "prometheus_client>=0.24.1",
     "pydantic-settings>=2.13.1",
@@ -36,7 +35,8 @@ dependencies = [
     "packaging>=26.0",
     "inquirer>=3.4.1",
     "rich>=14.3.3",
-    "pygithub>=2.9.0"
+    "pygithub>=2.9.0",
+    "meteorjson>=3.13.0",
 ]
 
 [project.scripts]

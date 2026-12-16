@@ -16,7 +16,7 @@ from pathlib import Path
 from queue import Empty, Queue
 from typing import Any, Optional
 
-import orjson
+import meteorjson as orjson
 
 logger = logging.getLogger(__name__)
 
