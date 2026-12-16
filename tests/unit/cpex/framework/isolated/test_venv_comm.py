@@ -795,7 +795,7 @@ class TestVenvProcessCommunicator:
             communicator.start_worker("test_script.py")
 
             # Calculate the exact size of the serialized data with the mocked UUID
-            import orjson
+            import meteorjson as orjson
 
             test_data_copy = task_data.copy()
             test_data_copy["request_id"] = "12345678-1234-5678-1234-567812345678"
@@ -1258,7 +1258,7 @@ class TestVenvProcessCommunicator:
             communicator.start_worker("test_script.py")
             
             # Calculate the exact size of the serialized data with the mocked UUID
-            import orjson
+            import meteorjson as orjson
             test_data_copy = task_data.copy()
             test_data_copy["request_id"] = "12345678-1234-5678-1234-567812345678"
             serialized_size = len(orjson.dumps(test_data_copy).decode())

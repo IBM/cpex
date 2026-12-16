@@ -21,7 +21,7 @@ from enum import Enum, StrEnum
 from pathlib import Path
 from typing import Any, Generic, List, Optional, Self, TypeVar, Union
 
-import orjson
+import meteorjson as orjson
 from packaging.version import InvalidVersion, Version
 
 # Third-Party

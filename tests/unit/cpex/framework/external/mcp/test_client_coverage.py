@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 # Third-Party
 import httpx2
-import orjson
+import meteorjson as orjson
 import pytest
 from mcp_types import TextContent
 
