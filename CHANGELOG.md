@@ -15,6 +15,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Security
+
+- Raise the MCP SDK and `mcp-types` minimum versions to 2.2.0 and keep both on the 2.x release line. Update the lockfile to the matching SDK/types pair.
+- Require patched `certifi` (2026.10.18), `opentelemetry-api` (1.45.2), `PyJWT` (2.15.0), and `urllib3` (2.8.0) in package metadata, including pip installations. Require `setuptools` 84.1.0 in development and gRPC extras.
+- MCP 2.2 follows HTTP redirects within the endpoint's origin, expires idle legacy Streamable HTTP sessions after 30 minutes, and limits concurrent stateful sessions to 10,000. Deployments that redirect to another origin must configure the final endpoint URL; legacy clients without an open GET stream must reinitialize expired sessions. See the [MCP upgrade notes](docs/content/docs/external-plugins.md#upgrading-mcp-on-01x) for deployment considerations.
+
 ## [0.1.4] - 2026-09-17
 
 ### Added

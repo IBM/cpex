@@ -22,11 +22,14 @@ maintainers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    # Security floors for transitive dependencies also apply to pip installations.
+    "certifi>=2026.10.18",
     "fastapi>=0.133.1",
     "httpx2>=2.0.0",
     "jinja2>=3.1.6",
-    "mcp>=2.0.0",
-    "mcp-types>=2.0.0",
+    "mcp>=2.2.0,<3",
+    "mcp-types>=2.2.0,<3",
+    "opentelemetry-api>=1.45.2",
     "prometheus-fastapi-instrumentator>=7.1.0",
     "prometheus_client>=0.24.1",
     "pydantic-settings>=2.13.1",
@@ -36,6 +39,8 @@ dependencies = [
     "inquirer>=3.4.1",
     "rich>=14.3.3",
     "pygithub>=2.9.0",
+    "pyjwt>=2.15.0",
+    "urllib3>=2.8.0",
     "meteorjson>=3.13.0",
 ]
 
@@ -61,6 +66,7 @@ dev = [
     "pytest>=8.4.2",
     "radon>=6.0.1",
     "ruff>=0.13.3",
+    "setuptools>=84.1.0",
     "twine>=6.2.0",
     "types-PyYAML>=6.0.0",
     "vulture>=2.14",
@@ -76,6 +82,7 @@ grpc = [
     "grpcio-tools>=1.70.0",
     "grpcio>=1.70.0",
     "protobuf>=5.29.0",
+    "setuptools>=84.1.0",  # grpcio-tools installs setuptools.
 ]
 
 # CLI dependencies
