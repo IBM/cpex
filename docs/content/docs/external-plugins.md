@@ -178,6 +178,19 @@ server_config = MCPServerConfig(
 - The `config` section **cannot** be set on the gateway side for external plugins — configuration is managed on the plugin server side
 - The gateway fetches the plugin's manifest (hooks, config) from the remote server during `initialize()`
 
+## Upgrading MCP on 0.1.x
+
+The security update requires MCP SDK 2.2.0 and its matching `mcp-types` package. The SDK and types stay on the 2.x release line. Both packages must be upgraded together; the SDK requires an exact matching types version.
+
+Review these upstream behavior changes before upgrading an existing deployment:
+
+- **Redirected endpoints:** HTTP requests follow redirects on the same scheme, host, and port, including relative 307/308 redirects. A default-port HTTP-to-HTTPS upgrade on the same host is also allowed. Cross-origin redirects and redirects that change a POST to a GET are rejected. Set `mcp.url` to the final endpoint URL when a proxy redirects to another origin. The SDK enforces this even when an injected HTTP client has `follow_redirects=True`.
+- **Idle legacy sessions:** Stateful connections using protocol versions through 2025-11-25 expire after 30 minutes with no request or GET stream in flight. CPEX's Streamable HTTP client keeps a GET stream open, and its reconnect path reinitializes a terminated session. Other clients that close their GET stream between calls must reinitialize after a 404. The new limit of 10,000 concurrent stateful sessions returns 503 for additional sessions until capacity is available.
+- **Custom SDK authentication:** OAuth authorization-server metadata must identify the expected issuer, including legacy discovery without protected-resource metadata. Set `issuer` on SDK client-credentials and private-key JWT providers. For hosts configuring SDK bearer-token authentication, explicitly set `AuthSettings.validate_token_resource=True` and configure the resource-server URL and token verifier consistently. CPEX's TLS and mTLS configuration does not use these OAuth providers.
+- **Tool output schemas:** SDK clients resolve `$ref` entries within the tool's output schema. Schemas must contain their referenced definitions instead of relying on fetching external URLs.
+
+The 4 MiB HTTP request-body limit already applied with MCP 2.0. The `certifi` security update removes emSign trust anchors associated with compromised intermediate CA keys; endpoints using certificates that depend on those anchors need a valid replacement chain.
+
 ---
 
 ## Lifecycle

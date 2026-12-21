@@ -21,8 +21,46 @@ permissions:
   contents: read
 
 jobs:
+  setup:
+    name: Check CodeQL setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      advanced_enabled: ${{ steps.setup.outputs.advanced_enabled }}
+    steps:
+      - name: Check for active default setup
+        id: setup
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            // The setup API requires admin access; workflow metadata is readable
+            // with GITHUB_TOKEN and identifies GitHub's managed default scanner.
+            const workflows = await github.paginate(
+              github.rest.actions.listRepoWorkflows,
+              { ...context.repo, per_page: 100 }
+            );
+            const managed = workflows.find(
+              workflow => workflow.path === 'dynamic/github-code-scanning/codeql'
+            );
+            const states = ['active', 'deleted', 'disabled_fork', 'disabled_inactivity', 'disabled_manually'];
+            if (managed && !states.includes(managed.state)) {
+              throw new Error(`Unexpected managed CodeQL workflow state: ${managed.state}`);
+            }
+            const enabled = !managed || managed.state !== 'active';
+            core.setOutput('advanced_enabled', String(enabled));
+            const message = enabled
+              ? 'Default setup is disabled. Branch-aware CodeQL analysis will run.'
+              : 'Default CodeQL scanning remains active. Advanced analysis is deferred because GitHub rejects its uploads while default setup is enabled. An IBM organization administrator must allow default setup to be disabled for this repository.';
+            if (!enabled) core.notice(message);
+            await core.summary.addHeading('CodeQL setup').addRaw(message).write();
+
   analyze:
     name: Analyze (${{ matrix.language }})
+    needs: setup
+    if: needs.setup.outputs.advanced_enabled == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

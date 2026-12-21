@@ -9,7 +9,7 @@ on:
     branches: ["main"]
     paths:
       - "docs/**"
-      - ".github/workflows/hugo.yaml"
+      - ".github/workflows/docs-deploy.yaml"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       PAGES_BASE_URL: ""

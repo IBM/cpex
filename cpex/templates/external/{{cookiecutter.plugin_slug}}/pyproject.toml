@@ -1,10 +1,10 @@
 # ----------------------------------------------------------------
 # Build system (PEP 517)
-#     - setuptools >= 77 gives SPDX licence support (PEP 639)
+#     - setuptools >= 84.1.0 includes security fixes and SPDX licence support (PEP 639)
 #     - wheel is needed by most build front-ends
 # ----------------------------------------------------------------
 [build-system]
-requires = ["setuptools>=77", "wheel"]
+requires = ["setuptools>=84.1.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 # ----------------------------------------------------------------
@@ -44,18 +44,18 @@ authors = [
 ]
 
 dependencies = [
-    "mcp>=2.0.0",
-    "mcp-types>=2.0.0",
+    "mcp>=2.2.0,<3",
+    "mcp-types>=2.2.0,<3",
     "mcp-contextforge-gateway",
 ]
 
 # URLs
 [project.urls]
-Homepage = "https://ibm.github.io/mcp-context-forge/"
-Documentation = "https://ibm.github.io/mcp-context-forge/"
-Repository = "https://github.com/IBM/mcp-context-forge"
-"Bug Tracker" = "https://github.com/IBM/mcp-context-forge/issues"
-Changelog = "https://github.com/IBM/mcp-context-forge/blob/main/CHANGELOG.md"
+Homepage = "https://ibm.github.io/cpex/"
+Documentation = "https://ibm.github.io/cpex/docs/"
+Repository = "https://github.com/IBM/cpex"
+"Bug Tracker" = "https://github.com/IBM/cpex/issues"
+Changelog = "https://github.com/IBM/cpex/blob/0.1.x/CHANGELOG.md"
 
 [tool.uv.sources]
 mcp-contextforge-gateway = { git = "https://github.com/IBM/mcp-context-forge.git", rev = "main" }

@@ -7,8 +7,6 @@ Authors: Ted Habeck
 Unit tests for package integrity verification.
 """
 
-import tempfile
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import httpx2
@@ -143,9 +141,9 @@ class TestFetchPyPiPackageHashes:
 
         fetch_pypi_package_hashes("test-package", use_test=True)
 
-        # Verify test PyPI URL was used
+        # Verify the complete Test PyPI endpoint.
         call_args = mock_client.get.call_args[0][0]
-        assert "test.pypi.org" in call_args
+        assert call_args == "https://test.pypi.org/pypi/test-package/json"
 
     @patch("cpex.tools.integrity.httpx2.Client")
     def test_fetch_hashes_package_not_found(self, mock_client_class):
