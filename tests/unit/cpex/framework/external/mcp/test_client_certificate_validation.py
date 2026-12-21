@@ -462,8 +462,7 @@ def test_certificate_with_wrong_hostname_would_fail(tmp_path):
     san_extension = cert.extensions.get_extension_for_oid(ExtensionOID.SUBJECT_ALTERNATIVE_NAME)
     san_names = san_extension.value.get_values_for_type(x509.DNSName)
 
-    assert "correct.example.com" in san_names, "Certificate should have correct.example.com in SAN"
-    assert "wrong.example.com" not in san_names, "Certificate should not have wrong.example.com in SAN"
+    assert san_names == ["correct.example.com"], "Certificate should contain only the expected DNS name in SAN"
 
     # Create TLS config with hostname checking enabled
     tls_config = MCPClientTLSConfig(
