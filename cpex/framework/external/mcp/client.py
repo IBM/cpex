@@ -20,7 +20,7 @@ from typing import Any, Awaitable, Callable, Optional
 
 # Third-Party
 import httpx2
-import orjson
+import meteorjson as orjson
 from mcp import ClientSession, MCPError, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from mcp.client.streamable_http import streamable_http_client

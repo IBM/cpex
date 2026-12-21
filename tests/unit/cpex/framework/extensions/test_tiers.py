@@ -627,7 +627,7 @@ class TestPluginConfigCapabilities:
         assert conf.capabilities == frozenset()
 
     def test_capabilities_serialization(self):
-        import orjson
+        import meteorjson as orjson
 
         from cpex.framework.models import PluginConfig
 

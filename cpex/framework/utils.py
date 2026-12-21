@@ -17,7 +17,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any, Optional
 
-import orjson
+import meteorjson as orjson
 
 # Third-Party
 from fastapi.responses import JSONResponse
