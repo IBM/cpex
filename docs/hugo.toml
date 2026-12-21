@@ -1,4 +1,4 @@
-baseURL = "https://contextforge-org.github.io/cpex/"
+baseURL = "https://ibm.github.io/cpex/"
 languageCode = "en-us"
 title = "CPEX Documentation"
 theme = "hugo-book"
@@ -7,7 +7,7 @@ theme = "hugo-book"
   BookTheme = "auto"
   BookToC = true
   BookSection = "docs"
-  BookRepo = "https://github.com/contextforge-org/cpex"
+  BookRepo = "https://github.com/IBM/cpex"
   BookSearch = true
   BookComments = false
   BookEditLink = '{{ .Site.Params.BookRepo }}/edit/main/docs/{{ .Path }}'

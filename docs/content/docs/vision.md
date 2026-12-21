@@ -67,7 +67,7 @@ CPEX is under active development. The current Python framework is production-rea
 
 - **Plugin catalog.** Discovery, versioning, and installation of plugins from registries. Multiple instances from a single manifest, managed through the CLI.
 
-See the [GitHub milestones](https://github.com/contextforge-org/cpex/milestones) and [open issues](https://github.com/contextforge-org/cpex/issues) for details.
+See the [GitHub milestones](https://github.com/IBM/cpex/milestones) and [open issues](https://github.com/IBM/cpex/issues) for details.
 
 ---
 
@@ -84,7 +84,7 @@ See the [GitHub milestones](https://github.com/contextforge-org/cpex/milestones)
 
 CPEX is part of the [ContextForge](https://github.com/contextforge-org) ecosystem.
 
-- [CPEX Plugin Framework](https://github.com/contextforge-org/cpex) (this project)
-- [Contributing Guide](https://github.com/contextforge-org/cpex/blob/main/CONTRIBUTING.md)
+- [CPEX Plugin Framework](https://github.com/IBM/cpex) (this project)
+- [Contributing Guide](https://github.com/IBM/cpex/blob/main/CONTRIBUTING.md)
 
 Contributions, feedback, and plugin ideas are welcome. Open an issue or submit a pull request.

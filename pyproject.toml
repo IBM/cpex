@@ -1,6 +1,6 @@
 [project]
 name = "cpex"
-version = "0.1.4"
+version = "0.1.5"
 description = "CPEX - ContextForge Plugin Extensibility Framework"
 classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
@@ -48,7 +48,11 @@ dependencies = [
 cpex = "cpex.tools.cli:main"
 
 [project.urls]
-Repository = "https://github.com/contextforge-org/cpex"
+Homepage = "https://ibm.github.io/cpex/"
+Documentation = "https://ibm.github.io/cpex/docs/"
+"Bug Tracker" = "https://github.com/IBM/cpex/issues"
+Changelog = "https://github.com/IBM/cpex/blob/0.1.x/CHANGELOG.md"
+Repository = "https://github.com/IBM/cpex"
 
 [project.optional-dependencies]
 
